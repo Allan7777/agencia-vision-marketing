@@ -219,11 +219,13 @@ function initScrollAnimations() {
     scrollTrigger: { trigger: '.sobre-grid', start: 'top 82%', once: true }
   });
 
-  // Portfólio
-  gsap.from('.pc', {
-    y: 40, opacity: 0, duration: .65, stagger: .09, ease: 'power2.out',
-    scrollTrigger: { trigger: '.port-grid', start: 'top 86%', once: true }
-  });
+  // Portfólio — usa autoAlpha para não deixar display:none
+  gsap.fromTo('.pc',
+    { y: 40, autoAlpha: 0 },
+    { y: 0, autoAlpha: 1, duration: .65, stagger: .09, ease: 'power2.out',
+      scrollTrigger: { trigger: '.port-grid', start: 'top 90%', once: true }
+    }
+  );
 
   // Resultados cards
   gsap.from('.rc', {
@@ -587,3 +589,16 @@ document.addEventListener('DOMContentLoaded', () => {
   initLazy();
   initProcess();
 });
+
+// ─── GARANTIA DE VISIBILIDADE DO PORTFÓLIO ────────────
+// Roda imediatamente no DOMContentLoaded — sem depender de GSAP
+(function ensurePortfolioVisible() {
+  document.addEventListener('DOMContentLoaded', () => {
+    // Força todos os .pc visíveis por padrão
+    document.querySelectorAll('.pc').forEach(el => {
+      el.style.opacity  = '1';
+      el.style.visibility = 'visible';
+      el.style.transform  = 'none';
+    });
+  });
+})();
